@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co;">
+        <title>NSS JEE-Cell — Online Test Series &amp; Analytics</title>
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <body>
+        <div id="app">
+            <header id="top-nav" class="top-nav">
+                <div class="nav-inner">
+                    <div class="brand" onclick="app.goPublicHome()">
+                    <img alt="NSS Logo" class="brand-badge" src="./logos/nss-logo.jpg">
+                    <div>
+                        <div class="brand-title">NSS JEE CEll Portal</div>
+                        <div class="brand-sub">Physics &#183 Chemistry &#183 Mathematics</div>
+                    </div>
+                    </div>
+                    <nav id="nav-links" class="nav-links">
+                    <button class="nav-link active" onclick="app.goPublicHome()">Home</button>
+                    <button class="nav-link" onclick="app.goPublicHome('front-tests-section')">Live &amp; Upcoming Tests</button>
+                    <button class="nav-link" onclick="app.goPublicHome('front-pattern-section')">Exam Pattern</button>
+                </nav>
+                    <div id="nav-user" class="nav-user">
+                    <button class="btn btn-outline btn-sm" style="background:transparent;color:#e2e8f0;border-color:#475569" onclick="app.openAuth('login')">Sign In</button>
+                    <button class="btn btn-primary btn-sm" onclick="app.openAuth('register')">Create Account</button>
+                </div>
+                </div>
+            </header>
+
+            <main id="main-content" class="main-content">
+                
+                <div class="container" style="padding-bottom:0">
+                    <div class="setup-banner">
+                    <strong>Setup Required:</strong> Add your Supabase Project URL and Anon Key in <code>docs/config.js</code> and run <code>supabase/schema.sql</code> in the Supabase SQL Editor to activate accounts, live papers, diagrams, and rankings.
+                    </div>
+                </div>
+                
+                <section class="front-hero">
+                    <div class="front-hero-inner">
+                        <div>
+                            <div class="hero-pill">NTA / JEE Main &amp; Advanced · NSS JEE Cell Test Series</div>
+                            <h1>Crack JEE With Authentic NJC Papers &amp; Per-Question Time Analytics</h1>
+                            <p>Solve admin-uploaded JEE question papers featuring Single Correct, Multiple Correct, and Numerical Value questions. Track exact seconds spent per question, see your rank among candidates, and download official scorecards.</p>
+                            <div class="hero-ctas">
+                                <button class="btn btn-primary" style="padding:12px 22px;font-size:15px" onclick="app.openAuth('register')">Create Free Student Account</button>
+                                <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);padding:12px 20px;font-size:15px" onclick="app.openAuth('login')">Sign In</button>
+                                <button class="btn btn-ghost" style="color:#cbd5e1" onclick="document.getElementById('front-tests-section').scrollIntoView({behavior:'smooth'})">Browse Schedule ↓</button>
+                            </div>
+                            <div class="hero-stats-row">
+                                <div class="hero-stat"><strong>0</strong><span>Published Papers</span></div>
+                                <div class="hero-stat"><strong>0+</strong><span>Curated JEE Questions</span></div>
+                                <div class="hero-stat"><strong>0</strong><span>Registered Candidates</span></div>
+                                <div class="hero-stat"><strong>0</strong><span>Ranked Attempts</span></div>
+                            </div>
+                        </div>
+
+                        <div class="hero-preview-card">
+                            <div class="preview-topbar">
+                                <span><strong>Live NJC Preview</strong> &#183 Physics Q2</span>
+                                <span class="badge badge-green tabular">Time: 00:42 &#183 +4 / -2</span>
+                            </div>
+                            <div class="preview-q-box">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                                    <span class="badge badge-purple">Multiple Correct MCQ</span>
+                                    <span style="font-size:12px;color:var(--text-light)">Rank #1 Leaderboard Ready</span>
+                                </div>
+                                <div style="font-size:13.5px;font-weight:600;margin-bottom:10px">A parallel plate capacitor is charged and disconnected from the battery. A dielectric slab (K &gt; 1) is inserted. Which statements are CORRECT?</div>
+                                <div class="preview-opt active"><span class="badge badge-blue">A</span> Charge on the plates remains unchanged.</div>
+                                <div class="preview-opt active"><span class="badge badge-blue">B</span> Potential difference decreases to V₀/K.</div>
+                                <div class="preview-opt"><span class="badge badge-gray">C</span> Stored energy increases by factor K.</div>
+                                <div class="preview-opt active"><span class="badge badge-blue">D</span> Electric field decreases by factor K.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="front-tests-section" class="front-section">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title" style="font-size:24px">Live &amp; Upcoming JEE Question Papers</h2>
+                            <p class="section-sub">Browse active papers and scheduled exam timings uploaded by the Admin. Create a free account or sign in to attempt any live paper.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.openAuth('register')">Register to Attempt Tests</button>
+                    </div>
+                    <h3 style="font-size:16px;margin:0 0 12px;color:var(--primary)">Upcoming Scheduled Quizzes &amp; Timings (0)</h3>
+                    <div class="card" style="color:var(--text-muted)">No upcoming quizzes scheduled right now.</div>
+                </section>
+
+                <section id="front-pattern-section" class="front-section-alt">
+                    <div class="front-section">
+                        <div class="front-heading">
+                            <h2>Built for Authentic JEE Preparation</h2>
+                            <p>Everything students and exam controllers need—from creating multi-format question papers to deep post-exam performance insights.</p>
+                        </div>
+                        <div class="grid-3" style="margin-bottom:28px">
+                            <div class="card">
+                                <span class="badge badge-blue" style="margin-bottom:10px">Type 1</span>
+                                <h3 style="margin:0 0 8px;font-size:17px">Single Correct MCQs</h3>
+                                <p style="margin:0;color:var(--text-muted);font-size:14px">Classic 4-option JEE Main format with configurable +4 / -1 marking, instant option switching, and clear-response controls.</p>
+                            </div>
+                            <div class="card">
+                                <span class="badge badge-purple" style="margin-bottom:10px">Type 2</span>
+                                <h3 style="margin:0 0 8px;font-size:17px">Multiple Correct MCQs</h3>
+                                <p style="margin:0;color:var(--text-muted);font-size:14px">JEE Advanced multi-select questions supporting partial marking (+1 or +2 per correct choice when no wrong option is picked).</p>
+                            </div>
+                            <div class="card">
+                                <span class="badge badge-green" style="margin-bottom:10px">Type 3</span>
+                                <h3 style="margin:0 0 8px;font-size:17px">Numerical Value &amp; Numpad</h3>
+                                <p style="margin:0;color:var(--text-muted);font-size:14px">Integer &amp; decimal numerical questions with an on-screen JEE virtual numpad and configurable ± tolerance checking.</p>
+                            </div>
+                        </div>
+                        <div class="grid-4">
+                            <div class="step-card">
+                                <div class="step-num">1</div>
+                                <h4 style="margin:0 0 6px">Create Your Account</h4>
+                                <p style="margin:0;font-size:13.5px;color:var(--text-muted)">Register in seconds with your target JEE year to unlock live papers and save your test history.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">2</div>
+                                <h4 style="margin:0 0 6px">Attempt in NJC Mode</h4>
+                                <p style="margin:0;font-size:13.5px;color:var(--text-muted)">Use the NTA-style Question Palette, mark questions for review, and beat the live countdown clock.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">3</div>
+                                <h4 style="margin:0 0 6px">Per-Question Time Chart</h4>
+                                <p style="margin:0;font-size:13.5px;color:var(--text-muted)">See exact seconds spent on every question alongside correct, partial, wrong, and unattempted outcomes.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">4</div>
+                                <h4 style="margin:0 0 6px">Rank &amp; Download</h4>
+                                <p style="margin:0;font-size:13.5px;color:var(--text-muted)">Check your rank against other candidates and download your official scorecard in HTML, CSV, or PDF.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="site-footer">
+                    <div class="footer-inner">
+                        <div>
+                            <strong style="color:#fff">NSS JEE Cell Portal</strong> 
+                            <div style="color:#fff">Physics, Chemistry &amp; Mathematics Online Examination Platform </div>
+                            <div style="font-size:12px;margin-top:4px">NTA-Pattern Single Correct, Multiple Correct &amp; Numerical Value Testing</div>
+                        </div>
+                        <div class="footer-links">
+                            <button onclick="app.goPublicHome()">Home</button>
+                            <button onclick="app.goPublicHome('front-tests-section')">Schedule</button>
+                            
+                            <button onclick="app.openAuth('login')">Student Login</button>
+                            <button onclick="app.openAuth('register')">Register</button>
+                            <button onclick="app.openAuth('login')">Admin Portal</button>
+                            
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+
+        <div id="modal-root" class="modal-backdrop hidden"></div>
+        <div id="toast-root" class="toast-container"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+        <script src="./config.js"></script>
+        <script src="./api.js"></script>
+        <script src="./app.js"></script>
+
+
+    </body>
+</html>
